@@ -3,18 +3,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PROVE IT — A 13-Week Study Through James</title>
+<title>PROVE IT — A 13-Week Study Through James · Forge Teens</title>
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@700&family=League+Spartan:wght@400;500;600;700;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0d1526;--bg2:#142040;--bg3:#1c2a50;--card:#1e2e55;
-  --gold:#c8922a;--gold2:#e8b847;--text:#eef1f8;--text2:#a8b8d8;
-  --muted:#6070a0;--border:#2a3d70;--sw:270px;
-  --c-blue:#3a7abf;--c-gold:#c8922a;--c-green:#3a9e6a;
-  --c-purple:#7a5abf;--c-orange:#c8692a;--c-teal:#2a9e9e;
-  --c-red:#bf3a3a;--c-yellow:#bfaa2a;
+  --bg:#0f0e0d;--bg2:#1a1815;--bg3:#231f1b;--card:#1c1916;
+  --gold:#F26A44;--gold2:#F5F5EF;--text:#F5F5EF;--text2:#c8bfb0;
+  --muted:#8a7a6a;--border:#2e2924;--sw:270px;
+  --c-blue:#4a8abf;--c-gold:#F26A44;--c-green:#3a9e6a;
+  --c-purple:#8a6abf;--c-orange:#F26A44;--c-teal:#2a9e9e;
+  --c-red:#cf4a4a;--c-yellow:#d4aa3a;
 }
-body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;min-height:100vh;font-size:15px;line-height:1.65}
+body{font-family:'League Spartan','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;min-height:100vh;font-size:15px;line-height:1.65}
 a{color:var(--gold2);text-decoration:none}
 
 /* TOPBAR */
@@ -26,7 +27,7 @@ a{color:var(--gold2);text-decoration:none}
 #sidebar{position:fixed;top:0;left:0;width:var(--sw);height:100vh;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;z-index:100;display:flex;flex-direction:column}
 #sideHead{padding:24px 20px 18px;border-bottom:1px solid var(--border)}
 #seriesLabel{font-size:11px;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px}
-#seriesTitle{font-size:26px;font-weight:900;color:var(--gold2);letter-spacing:1px;line-height:1}
+#seriesTitle{font-size:26px;font-weight:700;font-family:'Antonio',sans-serif;color:var(--gold2);letter-spacing:1px;line-height:1;text-transform:uppercase}
 #seriesSub{font-size:12px;color:var(--text2);margin-top:4px}
 #seriesBook{font-size:11px;color:var(--muted);margin-top:2px}
 #weekNav{padding:12px 0 24px}
@@ -34,7 +35,7 @@ a{color:var(--gold2);text-decoration:none}
 .navLink:hover{background:var(--bg3);color:var(--text);border-left-color:var(--border)}
 .navLink.active{background:var(--bg3);color:var(--gold2);border-left-color:var(--gold);font-weight:600}
 .navNum{width:22px;height:22px;border-radius:50%;background:var(--bg3);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;color:var(--muted);flex-shrink:0}
-.navLink.active .navNum{background:var(--gold);color:#000}
+.navLink.active .navNum{background:var(--gold);color:#fff}
 .navDivider{height:1px;background:var(--border);margin:8px 20px}
 
 /* MAIN */
@@ -45,7 +46,7 @@ a{color:var(--gold2);text-decoration:none}
 /* OVERVIEW */
 .overviewHero{text-align:center;padding:48px 0 40px;border-bottom:1px solid var(--border);margin-bottom:40px}
 .overviewHero .tag{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
-.overviewHero h1{font-size:48px;font-weight:900;color:var(--gold2);line-height:1;margin-bottom:8px}
+.overviewHero h1{font-size:48px;font-weight:700;font-family:'Antonio',sans-serif;color:var(--gold2);line-height:1;margin-bottom:8px;text-transform:uppercase}
 .overviewHero .sub{font-size:18px;color:var(--text2);margin-bottom:4px}
 .overviewHero .book{font-size:14px;color:var(--muted)}
 .overviewGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:40px}
@@ -63,8 +64,8 @@ a{color:var(--gold2);text-decoration:none}
 
 /* WEEK PAGE */
 .weekHero{background:var(--card);border-radius:14px;padding:32px;margin-bottom:28px;border:1px solid var(--border)}
-.weekHero .wkBadge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#000;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:14px}
-.weekHero h1{font-size:32px;font-weight:900;color:var(--text);line-height:1.1;margin-bottom:8px}
+.weekHero .wkBadge{display:inline-flex;align-items:center;gap:8px;background:var(--gold);color:#fff;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:4px 12px;border-radius:20px;margin-bottom:14px}
+.weekHero h1{font-size:32px;font-weight:700;font-family:'Antonio',sans-serif;color:var(--text);line-height:1.1;margin-bottom:8px;text-transform:uppercase}
 .weekHero .passage{font-size:15px;color:var(--gold2);font-weight:600;margin-bottom:14px}
 .weekHero .bigIdea{background:var(--bg3);border-radius:8px;padding:14px 18px;font-size:14px;color:var(--text2);border-left:3px solid var(--gold);margin-bottom:14px}
 .weekHero .bigIdea strong{color:var(--gold2)}
@@ -119,13 +120,13 @@ a{color:var(--gold2);text-decoration:none}
 .sBox .sVal{font-size:14px;color:var(--text)}
 .sBox.full{grid-column:1/-1}
 .diffBadge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-right:5px;vertical-align:middle}
-.easy{background:#1a4a2a;color:#4aee7a}
-.med{background:#3a2a10;color:#eea04a}
+.easy{background:#1a3d22;color:#4aee7a}
+.med{background:#3a1e10;color:#F26A44}
 .deep{background:#2a1a3a;color:#aa7aee}
 .prep-note{background:var(--bg3);border-left:3px solid var(--c-yellow);border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:10px;font-size:13px;color:var(--text2)}
 .prep-note strong{color:var(--c-yellow)}
-.printBtn{position:fixed;bottom:24px;right:24px;background:var(--gold);color:#000;border:none;padding:10px 18px;border-radius:24px;font-weight:700;font-size:13px;cursor:pointer;z-index:50;box-shadow:0 4px 16px rgba(0,0,0,.4)}
-.printBtn:hover{background:var(--gold2)}
+.printBtn{position:fixed;bottom:24px;right:24px;background:var(--gold);color:#fff;border:none;padding:10px 18px;border-radius:24px;font-weight:700;font-size:13px;cursor:pointer;z-index:50;box-shadow:0 4px 16px rgba(0,0,0,.5);font-family:'League Spartan',sans-serif;letter-spacing:.5px}
+.printBtn:hover{background:#d95830}
 .expandAll{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;margin-bottom:16px}
 .expandAll:hover{background:var(--card);color:var(--text)}
 
@@ -157,12 +158,13 @@ a{color:var(--gold2);text-decoration:none}
 
 <header id="topbar">
   <button onclick="toggleSidebar()">☰</button>
-  <div id="topTitle">PROVE IT · James</div>
+  <div id="topTitle">FORGE TEENS · PROVE IT</div>
   <button onclick="window.print()">🖨</button>
 </header>
 
 <nav id="sidebar">
   <div id="sideHead">
+    <img src="forge-teens-logo.png" alt="Forge Teens" style="width:160px;opacity:.92;margin-bottom:14px;display:block">
     <div id="seriesLabel">13-Week Series</div>
     <div id="seriesTitle">PROVE IT</div>
     <div id="seriesSub">Real Faith for Real Life</div>
