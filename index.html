@@ -8,20 +8,20 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
-  --bg:#0f0e0d;--bg2:#1a1815;--bg3:#231f1b;--card:#1c1916;
-  --gold:#F26A44;--gold2:#F5F5EF;--text:#F5F5EF;--text2:#c8bfb0;
-  --muted:#8a7a6a;--border:#2e2924;--sw:270px;
-  --c-blue:#4a8abf;--c-gold:#F26A44;--c-green:#3a9e6a;
-  --c-purple:#8a6abf;--c-orange:#F26A44;--c-teal:#2a9e9e;
-  --c-red:#cf4a4a;--c-yellow:#d4aa3a;
+  --bg:#F5F5EF;--bg2:#EDEDE7;--bg3:#E5E4DE;--card:#FFFFFF;
+  --gold:#F26A44;--gold2:#1A1A1A;--text:#1A1A1A;--text2:#4a3e32;
+  --muted:#9a8a78;--border:#D8D4CA;--sw:270px;
+  --c-blue:#3a7abf;--c-gold:#F26A44;--c-green:#2e8a50;
+  --c-purple:#7a5abf;--c-orange:#F26A44;--c-teal:#2a9e9e;
+  --c-red:#cf4a4a;--c-yellow:#b8900a;
 }
 body{font-family:'League Spartan','Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);display:flex;flex-direction:column;min-height:100vh;font-size:15px;line-height:1.65}
-a{color:var(--gold2);text-decoration:none}
+a{color:var(--gold);text-decoration:none}
 
 /* TOPBAR */
 #topbar{display:none;position:fixed;top:0;left:0;right:0;height:52px;background:var(--bg2);border-bottom:1px solid var(--border);z-index:200;align-items:center;padding:0 12px;gap:12px}
 #topbar button{background:none;border:none;color:var(--text);font-size:22px;cursor:pointer;padding:4px 8px}
-#topTitle{flex:1;font-weight:700;font-size:15px;color:var(--gold2);letter-spacing:.5px}
+#topTitle{flex:1;font-weight:700;font-size:15px;color:var(--gold);letter-spacing:.5px}
 
 /* SIDEBAR */
 #sidebar{position:fixed;top:0;left:0;width:var(--sw);height:100vh;background:var(--bg2);border-right:1px solid var(--border);overflow-y:auto;z-index:100;display:flex;flex-direction:column}
@@ -120,12 +120,12 @@ a{color:var(--gold2);text-decoration:none}
 .sBox .sVal{font-size:14px;color:var(--text)}
 .sBox.full{grid-column:1/-1}
 .diffBadge{display:inline-block;font-size:10px;font-weight:700;padding:2px 7px;border-radius:10px;margin-right:5px;vertical-align:middle}
-.easy{background:#1a3d22;color:#4aee7a}
-.med{background:#3a1e10;color:#F26A44}
-.deep{background:#2a1a3a;color:#aa7aee}
+.easy{background:#d4f5e0;color:#1a6a35}
+.med{background:#fde8de;color:#c04e28}
+.deep{background:#ede0f5;color:#6a3abf}
 .prep-note{background:var(--bg3);border-left:3px solid var(--c-yellow);border-radius:0 6px 6px 0;padding:10px 14px;margin-bottom:10px;font-size:13px;color:var(--text2)}
 .prep-note strong{color:var(--c-yellow)}
-.printBtn{position:fixed;bottom:24px;right:24px;background:var(--gold);color:#fff;border:none;padding:10px 18px;border-radius:24px;font-weight:700;font-size:13px;cursor:pointer;z-index:50;box-shadow:0 4px 16px rgba(0,0,0,.5);font-family:'League Spartan',sans-serif;letter-spacing:.5px}
+.printBtn{position:fixed;bottom:24px;right:24px;background:var(--gold);color:#fff;border:none;padding:10px 18px;border-radius:24px;font-weight:700;font-size:13px;cursor:pointer;z-index:50;box-shadow:0 4px 16px rgba(242,106,68,.35);font-family:'League Spartan',sans-serif;letter-spacing:.5px}
 .printBtn:hover{background:#d95830}
 .expandAll{background:var(--bg3);border:1px solid var(--border);color:var(--text2);padding:6px 14px;border-radius:6px;font-size:12px;cursor:pointer;margin-bottom:16px}
 .expandAll:hover{background:var(--card);color:var(--text)}
@@ -164,7 +164,7 @@ a{color:var(--gold2);text-decoration:none}
 
 <nav id="sidebar">
   <div id="sideHead">
-    <img src="forge-teens-logo.png" alt="Forge Teens" style="width:160px;opacity:.92;margin-bottom:14px;display:block">
+    <img src="forge-teens-logo.png" alt="Forge Teens" style="width:160px;margin-bottom:14px;display:block;filter:brightness(0)">
     <div id="seriesLabel">13-Week Series</div>
     <div id="seriesTitle">PROVE IT</div>
     <div id="seriesSub">Real Faith for Real Life</div>
