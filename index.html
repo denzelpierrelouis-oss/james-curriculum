@@ -175,7 +175,8 @@ a{color:var(--gold);text-decoration:none}
   #topbar,#sidebar,.printBtn,.expandAll{display:none!important}
   #main{margin-left:0!important}
   .acc .accBody{display:block!important}
-  .page{display:block!important;padding:0}
+  .page{display:none!important}
+  .page.active{display:block!important;padding:0}
   body{background:#fff;color:#000}
   .accBody p,.accBody li{color:#333}
   .weekHero{background:#f5f5f5;border:1px solid #ccc}
@@ -2138,8 +2139,8 @@ a{color:var(--gold);text-decoration:none}
       <button class="bibleClose" onclick="closeBibleModal()">✕</button>
     </div>
     <div class="bibleTabs">
-      <button class="bibleTab active" onclick="switchBibleMode('search')">🔍 Search</button>
-      <button class="bibleTab" onclick="switchBibleMode('picker')">📚 Browse</button>
+      <button class="bibleTab active" onclick="switchBibleMode('search',this)">🔍 Search</button>
+      <button class="bibleTab" onclick="switchBibleMode('picker',this)">📚 Browse</button>
     </div>
     <div id="bibleSearchMode" class="bibleMode active">
       <div class="bibleSearch">
@@ -2181,13 +2182,18 @@ a{color:var(--gold);text-decoration:none}
 
 <script>
 function show(id){
+  window.location.hash=id;
   document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
+  const page=document.getElementById(id);
+  if(page)page.classList.add('active');else return;
   document.querySelectorAll('.navLink').forEach(l=>l.classList.remove('active'));
-  const map={overview:0,w1:1,w2:2,w3:3,w4:4,w5:5,w6:6,w7:7,w8:8,w9:9,w10:10,w11:11,w12:12,w13:13};
-  const idx=map[id];
-  const links=document.querySelectorAll('.navLink');
-  if(links[idx])links[idx].classList.add('active');
+  const allNavLinks=document.querySelectorAll('.navLink');
+  let idx=-1;
+  const allPages=document.querySelectorAll('.page');
+  for(let i=0;i<allPages.length;i++){
+    if(allPages[i].id===id){idx=i;break;}
+  }
+  if(idx>=0&&allNavLinks[idx])allNavLinks[idx].classList.add('active');
   window.scrollTo(0,0);
   if(window.innerWidth<=768)document.getElementById('sidebar').classList.remove('open');
 }
@@ -2204,6 +2210,14 @@ function toggleSidebar(){
 
 /* BIBLE LOOKUP */
 const BIBLE_BOOKS=['Genesis','Exodus','Leviticus','Numbers','Deuteronomy','Joshua','Judges','Ruth','1 Samuel','2 Samuel','1 Kings','2 Kings','1 Chronicles','2 Chronicles','Ezra','Nehemiah','Esther','Job','Psalms','Proverbs','Ecclesiastes','Isaiah','Jeremiah','Lamentations','Ezekiel','Daniel','Hosea','Joel','Amos','Obadiah','Jonah','Micah','Nahum','Habakkuk','Zephaniah','Haggai','Zechariah','Malachi','Matthew','Mark','Luke','John','Acts','Romans','1 Corinthians','2 Corinthians','Galatians','Ephesians','Philippians','Colossians','1 Thessalonians','2 Thessalonians','1 Timothy','2 Timothy','Titus','Philemon','Hebrews','James','1 Peter','2 Peter','1 John','2 John','3 John','Jude','Revelation'];
+const BIBLE_CACHE={};
+function getBibleCache(key){
+  const cached=sessionStorage.getItem('bible_'+key);
+  return cached?JSON.parse(cached):null;
+}
+function setBibleCache(key,data){
+  sessionStorage.setItem('bible_'+key,JSON.stringify(data));
+}
 function initBibleBooks(){
   const bookSelect=document.getElementById('bibleBook');
   BIBLE_BOOKS.forEach(book=>{
@@ -2228,11 +2242,16 @@ function updateBibleChapters(){
   }
 }
 function updateBibleVerses(){
+  const book=document.getElementById('bibleBook').value;
   const chapter=document.getElementById('bibleChapter').value;
   const verseSelect=document.getElementById('bibleVerse');
   verseSelect.innerHTML='<option value="">Choose verse...</option>';
-  if(!chapter)return;
-  for(let i=1;i<=180;i++){
+  if(!book||!chapter)return;
+  const verseCountMap={Genesis:[50,[31,25,24,26,32,22,29,32,32,20,18,24,21,13,14,28,20,30,23,28,25,28,16,15,13,30,30,29,30,29,23,25,33,27,23,26,36,31,33,36,34,23,30,33,34,28,28,27,28,27,33,31]],Exodus:[40,[22,25,22,31,23,30,29,28,35,29,10,51,22,31,27,36,16,27,25,26,36,31,33,31,32,32,20,29,43,36]],Leviticus:[27,[17,16,17,35,19,30,38,36,24,20,47,8,34,30,16,33,38,1,15,33,28,5,9,11,27,36,10]],Numbers:[36,[54,34,51,49,31,27,89,26,23,36,35,16,33,45,41,50,13,32,22,29,35,41,30,25,18,65,23,31,40,16,54,42,56,29,34,13]],Deuteronomy:[34,[46,37,29,36,13,33,34,31,15,16,16,21,37,27,34,33,44,26,22,26,20,37,37,34,28,34,30,17,28,27,27,28,36,39,33]],Joshua:[24,[18,24,17,24,15,27,26,35,27,43,23,24,33,15,63,10,18,28,51,9,45,34,16,33]],Judges:[21,[36,23,31,24,31,40,25,35,57,18,40,15,25,20,20,31,13,31,30,48,25]],Ruth:[4,[22,23,18,22]],James:[5,[27,26,18,17,20,21,28,21,35,27,12]],Revelation:[22,[20,29,36,47,38,66,40,28,33,30,52,44,37,36,33,44,48,34,28,41,22,33,17,11]]};
+  const key=`${book}`;
+  const verseData=verseCountMap[book]||[1,[31]];
+  const maxVerse=verseData[1][parseInt(chapter)-1]||31;
+  for(let i=1;i<=maxVerse;i++){
     const opt=document.createElement('option');
     opt.value=i;
     opt.textContent=i;
@@ -2246,6 +2265,12 @@ function loadPickedVerse(){
   if(!book||!chapter||!verse)return;
   const query=`${book} ${chapter}:${verse}`;
   document.getElementById('biblePickerResult').innerHTML='<div class="bibleLoading">Loading...</div>';
+  const cacheKey=query.replace(/\s+/g,'_');
+  const cached=getBibleCache(cacheKey);
+  if(cached){
+    displayVerseResult(cached,query,'biblePickerResult');
+    return;
+  }
   fetch(`https://bible-api.com/${encodeURIComponent(query)}?translation=kjv`)
     .then(r=>r.json())
     .then(data=>{
@@ -2253,16 +2278,27 @@ function loadPickedVerse(){
         document.getElementById('biblePickerResult').innerHTML='<div class="bibleError">Verse not found</div>';
         return;
       }
-      let html=`<div class="bibleVerse">
-        <div class="bibleRef">${data.reference||query}</div>
-        <div class="bibleText">${data.text}</div>
-      </div>`;
-      document.getElementById('biblePickerResult').innerHTML=html;
+      setBibleCache(cacheKey,data);
+      displayVerseResult(data,query,'biblePickerResult');
     })
     .catch(err=>{
       console.error('Bible API error:',err);
       document.getElementById('biblePickerResult').innerHTML='<div class="bibleError">Connection error</div>';
     });
+}
+function displayVerseResult(data,query,elementId){
+  const refEl=document.createElement('div');
+  refEl.className='bibleRef';
+  refEl.textContent=data.reference||query;
+  const textEl=document.createElement('div');
+  textEl.className='bibleText';
+  textEl.textContent=data.text;
+  const verseEl=document.createElement('div');
+  verseEl.className='bibleVerse';
+  verseEl.appendChild(refEl);
+  verseEl.appendChild(textEl);
+  document.getElementById(elementId).innerHTML='';
+  document.getElementById(elementId).appendChild(verseEl);
 }
 function openBibleModal(){
   document.getElementById('bibleModal').classList.add('open');
@@ -2272,11 +2308,11 @@ function openBibleModal(){
 function closeBibleModal(){
   document.getElementById('bibleModal').classList.remove('open');
 }
-function switchBibleMode(mode){
+function switchBibleMode(mode,el){
   document.querySelectorAll('.bibleMode').forEach(m=>m.classList.remove('active'));
   document.querySelectorAll('.bibleTab').forEach(t=>t.classList.remove('active'));
   document.getElementById('bible'+mode.charAt(0).toUpperCase()+mode.slice(1)+'Mode').classList.add('active');
-  event.target.classList.add('active');
+  el.classList.add('active');
   if(mode==='search')document.getElementById('bibleInput').focus();
 }
 function searchBible(){
@@ -2286,6 +2322,12 @@ function searchBible(){
     return;
   }
   document.getElementById('bibleVerses').innerHTML='<div class="bibleLoading">Loading...</div>';
+  const cacheKey=query.replace(/\s+/g,'_');
+  const cached=getBibleCache(cacheKey);
+  if(cached){
+    displaySearchResults(cached);
+    return;
+  }
   fetch(`https://bible-api.com/${encodeURIComponent(query)}?translation=kjv`)
     .then(r=>r.json())
     .then(data=>{
@@ -2293,31 +2335,59 @@ function searchBible(){
         document.getElementById('bibleVerses').innerHTML=`<div class="bibleError">Verse not found. Try "James 1:2" or "John 3:16"</div><div class="bibleLoading">Try a different reference</div>`;
         return;
       }
-      let html='';
-      if(data.verses){
-        data.verses.forEach(v=>{
-          html+=`<div class="bibleVerse">
-            <div class="bibleRef">${v.reference}</div>
-            <div class="bibleText">${v.text}</div>
-          </div>`;
-        });
-      }else if(data.text){
-        html=`<div class="bibleVerse">
-          <div class="bibleRef">${data.reference||query}</div>
-          <div class="bibleText">${data.text}</div>
-        </div>`;
-      }
-      document.getElementById('bibleVerses').innerHTML=html||'<div class="bibleError">No results found</div>';
+      setBibleCache(cacheKey,data);
+      displaySearchResults(data);
     })
     .catch(err=>{
       console.error('Bible API error:',err);
       document.getElementById('bibleVerses').innerHTML='<div class="bibleError">Connection error. Check your internet and try again.</div>';
     });
 }
+function displaySearchResults(data){
+  const container=document.getElementById('bibleVerses');
+  container.innerHTML='';
+  if(data.verses){
+    data.verses.forEach(v=>{
+      const refEl=document.createElement('div');
+      refEl.className='bibleRef';
+      refEl.textContent=v.reference;
+      const textEl=document.createElement('div');
+      textEl.className='bibleText';
+      textEl.textContent=v.text;
+      const verseEl=document.createElement('div');
+      verseEl.className='bibleVerse';
+      verseEl.appendChild(refEl);
+      verseEl.appendChild(textEl);
+      container.appendChild(verseEl);
+    });
+  }else if(data.text){
+    const refEl=document.createElement('div');
+    refEl.className='bibleRef';
+    refEl.textContent=data.reference||'';
+    const textEl=document.createElement('div');
+    textEl.className='bibleText';
+    textEl.textContent=data.text;
+    const verseEl=document.createElement('div');
+    verseEl.className='bibleVerse';
+    verseEl.appendChild(refEl);
+    verseEl.appendChild(textEl);
+    container.appendChild(verseEl);
+  }else{
+    container.innerHTML='<div class="bibleError">No results found</div>';
+  }
+}
+window.addEventListener('hashchange',restoreFromHash);
+function restoreFromHash(){
+  const hash=window.location.hash.slice(1);
+  if(hash)show(hash);else show('overview');
+}
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'&&document.getElementById('bibleModal').classList.contains('open')){
     closeBibleModal();
   }
+});
+document.addEventListener('DOMContentLoaded',()=>{
+  restoreFromHash();
 });
 </script>
 </body>
