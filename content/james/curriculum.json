@@ -1,0 +1,122 @@
+{
+  "id": "james",
+  "title": "PROVE IT",
+  "subtitle": "Real Faith for Real Life",
+  "book": "James",
+  "translation": "KJV",
+  "audience": "Wednesday Night Teen Curriculum",
+  "keyVerse": {
+    "ref": "James 1:22",
+    "text": "But be ye doers of the word, and not hearers only, deceiving your own selves."
+  },
+  "about": [
+    "For teenagers, James is almost embarrassingly relevant. Trials, temptation, favoritism, the tongue, wisdom, pride, money, conflict, prayer — James touches every pressure point of teen life with surgical precision. This series does not let faith stay theoretical. It will be tested, proven, and applied.",
+    "The series title — PROVE IT — captures James' entire agenda. Real faith can be proved. It shows up in how you endure, how you speak, how you treat people, how you pray, and how you live. Fake faith is always eventually exposed.",
+    "This is a teacher's framework for 13 weeks of real-world theology. Use it. Adapt it. Make it yours. But don't dilute it. The stakes are real, and the message cuts deep."
+  ],
+  "howToUse": "Each week is structured for a 45-60 minute study with flexibility. The sections are designed to move from observation (what does the text say?) through interpretation (what does it mean?) to application (what does it mean for us?). Teachers should read the passage from KJV in advance and use this as a guide, not a manuscript.",
+  "sectionTypes": [
+    "overview",
+    "outline",
+    "apply",
+    "discuss",
+    "illus",
+    "cross",
+    "obj",
+    "prep",
+    "summary"
+  ],
+  "weeks": [
+    {
+      "n": 1,
+      "slug": "when-life-hits-hard",
+      "title": "When Life Hits Hard",
+      "passage": "James 1:1–4",
+      "teaser": "Trials aren't interruptions to faith—they're the test that proves it real."
+    },
+    {
+      "n": 2,
+      "slug": "ask-for-it",
+      "title": "Ask for It",
+      "passage": "James 1:5–8",
+      "teaser": "Wisdom isn't found—it's asked for. And God gives to those who ask without doubting."
+    },
+    {
+      "n": 3,
+      "slug": "the-blame-game",
+      "title": "The Blame Game",
+      "passage": "James 1:12–18",
+      "teaser": "When you're tempted to sin, don't blame God. The real culprit is you—and your desire."
+    },
+    {
+      "n": 4,
+      "slug": "dont-just-hear-it",
+      "title": "Don't Just Hear It",
+      "passage": "James 1:19–27",
+      "teaser": "Religion that counts is not what you know. It's what you do. Be a doer, not just a hearer."
+    },
+    {
+      "n": 5,
+      "slug": "no-favorites",
+      "title": "No Favorites",
+      "passage": "James 2:1–13",
+      "teaser": "Favoritism isn't subtle. When you treat rich better than poor, you're sinning against a direct command."
+    },
+    {
+      "n": 6,
+      "slug": "dead-religion",
+      "title": "Dead Religion",
+      "passage": "James 2:14–26",
+      "teaser": "Faith without works is dead. Not dormant—dead. If your faith doesn't change how you act, it's not real."
+    },
+    {
+      "n": 7,
+      "slug": "fire-in-your-mouth",
+      "title": "Fire in Your Mouth",
+      "passage": "James 3:1–12",
+      "teaser": "The tongue is a wildfire. A small thing that wreaks massive damage. Master it, or it will master you."
+    },
+    {
+      "n": 8,
+      "slug": "two-kinds-of-smart",
+      "title": "Two Kinds of Smart",
+      "passage": "James 3:13–18",
+      "teaser": "There's the world's wisdom (self-advancing, divisive) and God's wisdom (humble, peaceful, real). Which are you chasing?"
+    },
+    {
+      "n": 9,
+      "slug": "the-war-within",
+      "title": "The War Within",
+      "passage": "James 4:1–10",
+      "teaser": "Your battles start inside—with selfish desires. You can't win the war until you surrender to God."
+    },
+    {
+      "n": 10,
+      "slug": "dont-write-your-own-story",
+      "title": "Don't Write Your Own Story",
+      "passage": "James 4:11–17",
+      "teaser": "When you judge and speak against others, you're acting like there's no God. There is. Submit your plans to Him."
+    },
+    {
+      "n": 11,
+      "slug": "money-cant-save-you",
+      "title": "Money Can't Save You",
+      "passage": "James 5:1–6",
+      "teaser": "Wealth obtained through injustice will rot. And the cries of the workers you've cheated have reached God's ears."
+    },
+    {
+      "n": 12,
+      "slug": "hold-on",
+      "title": "Hold On",
+      "passage": "James 5:7–11",
+      "teaser": "The farmer plants and waits. So do you. Wait for the Lord's return with patience. He is near."
+    },
+    {
+      "n": 13,
+      "slug": "the-power-youre-not-using",
+      "title": "The Power You're Not Using",
+      "passage": "James 5:12–20",
+      "teaser": "Prayer is the most powerful weapon the church has—and the most neglected. Stop leaving it in the cabinet."
+    }
+  ]
+}
