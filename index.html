@@ -74,10 +74,14 @@ a{color:var(--gold);text-decoration:none}
 .bibleSearchInput::placeholder{color:var(--muted)}
 .bibleSearchInput:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 2px rgba(242,106,68,.1)}
 .bibleVerses{flex:1;overflow-y:auto;padding:20px}
-.bibleVerse{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border)}
+.bibleVerse{margin-bottom:20px;padding-bottom:20px;border-bottom:1px solid var(--border);overflow-x:hidden}
 .bibleVerse:last-child{border-bottom:none;margin-bottom:0}
-.bibleRef{font-size:14px;font-weight:700;color:var(--gold2);margin-bottom:8px}
-.bibleText{font-size:14px;color:var(--text2);line-height:1.8;font-style:italic;margin-bottom:8px}
+.bibleVerseHeader{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.bibleRef{font-size:14px;font-weight:700;color:var(--gold2);cursor:pointer;flex:1;word-break:break-word}
+.bibleRef:hover{text-decoration:underline}
+.bibleCopyBtn{background:var(--gold);color:#fff;border:none;padding:4px 8px;border-radius:4px;font-size:11px;cursor:pointer;flex-shrink:0}
+.bibleCopyBtn:hover{opacity:0.9}
+.bibleText{font-size:14px;color:var(--text2);line-height:1.8;font-style:italic;margin-bottom:8px;word-wrap:break-word;overflow-wrap:break-word}
 .bibleLoading{text-align:center;color:var(--muted);padding:40px 20px;font-size:14px}
 .bibleError{background:#fee;border:1px solid #fcc;color:#c33;padding:12px;border-radius:6px;margin-bottom:12px;font-size:13px}
 .bibleTabs{display:flex;border-bottom:1px solid var(--border);background:var(--bg3)}
@@ -2287,15 +2291,24 @@ function loadPickedVerse(){
     });
 }
 function displayVerseResult(data,query,elementId){
+  const header=document.createElement('div');
+  header.className='bibleVerseHeader';
   const refEl=document.createElement('div');
   refEl.className='bibleRef';
   refEl.textContent=data.reference||query;
+  refEl.onclick=()=>loadChapterFromRef(data.reference||query);
+  const copyBtn=document.createElement('button');
+  copyBtn.className='bibleCopyBtn';
+  copyBtn.textContent='Copy';
+  copyBtn.onclick=()=>copyVerseToClipboard(data.reference||query,data.text);
+  header.appendChild(refEl);
+  header.appendChild(copyBtn);
   const textEl=document.createElement('div');
   textEl.className='bibleText';
   textEl.textContent=data.text;
   const verseEl=document.createElement('div');
   verseEl.className='bibleVerse';
-  verseEl.appendChild(refEl);
+  verseEl.appendChild(header);
   verseEl.appendChild(textEl);
   document.getElementById(elementId).innerHTML='';
   document.getElementById(elementId).appendChild(verseEl);
@@ -2348,33 +2361,78 @@ function displaySearchResults(data){
   container.innerHTML='';
   if(data.verses){
     data.verses.forEach(v=>{
+      const header=document.createElement('div');
+      header.className='bibleVerseHeader';
       const refEl=document.createElement('div');
       refEl.className='bibleRef';
       refEl.textContent=v.reference;
+      refEl.onclick=()=>loadChapterFromRef(v.reference);
+      const copyBtn=document.createElement('button');
+      copyBtn.className='bibleCopyBtn';
+      copyBtn.textContent='Copy';
+      copyBtn.onclick=()=>copyVerseToClipboard(v.reference,v.text);
+      header.appendChild(refEl);
+      header.appendChild(copyBtn);
       const textEl=document.createElement('div');
       textEl.className='bibleText';
       textEl.textContent=v.text;
       const verseEl=document.createElement('div');
       verseEl.className='bibleVerse';
-      verseEl.appendChild(refEl);
+      verseEl.appendChild(header);
       verseEl.appendChild(textEl);
       container.appendChild(verseEl);
     });
   }else if(data.text){
+    const header=document.createElement('div');
+    header.className='bibleVerseHeader';
     const refEl=document.createElement('div');
     refEl.className='bibleRef';
     refEl.textContent=data.reference||'';
+    refEl.onclick=()=>loadChapterFromRef(data.reference||'');
+    const copyBtn=document.createElement('button');
+    copyBtn.className='bibleCopyBtn';
+    copyBtn.textContent='Copy';
+    copyBtn.onclick=()=>copyVerseToClipboard(data.reference||'',data.text);
+    header.appendChild(refEl);
+    header.appendChild(copyBtn);
     const textEl=document.createElement('div');
     textEl.className='bibleText';
     textEl.textContent=data.text;
     const verseEl=document.createElement('div');
     verseEl.className='bibleVerse';
-    verseEl.appendChild(refEl);
+    verseEl.appendChild(header);
     verseEl.appendChild(textEl);
     container.appendChild(verseEl);
   }else{
     container.innerHTML='<div class="bibleError">No results found</div>';
   }
+}
+function loadChapterFromRef(ref){
+  const match=ref.match(/^([A-Za-z\s]+)\s+([\d:]+)/);
+  if(!match)return;
+  const book=match[1].trim();
+  const chapterVerse=match[2].split(':');
+  const chapter=chapterVerse[0];
+  document.getElementById('bibleBook').value=book;
+  updateBibleChapters();
+  setTimeout(()=>{
+    document.getElementById('bibleChapter').value=chapter;
+    updateBibleVerses();
+    setTimeout(()=>{
+      if(chapterVerse[1]){
+        document.getElementById('bibleVerse').value=chapterVerse[1].split('-')[0];
+        loadPickedVerse();
+      }
+    },100);
+  },100);
+}
+function copyVerseToClipboard(ref,text){
+  const fullText=`${ref}\n\n${text}`;
+  navigator.clipboard.writeText(fullText).then(()=>{
+    alert('Verse copied to clipboard!');
+  }).catch(err=>{
+    console.error('Copy failed:',err);
+  });
 }
 window.addEventListener('hashchange',restoreFromHash);
 function restoreFromHash(){
